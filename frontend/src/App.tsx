@@ -466,7 +466,7 @@ const ClaudeChat = () => {
     maxTurns: 5,
     allowedTools: [],
     streamingEnabled: true,
-    model: '',
+    model: 'claude-opus-4-6',
     maxThinkingTokens: 0,
     permissionMode: 'bypassPermissions',
   });
@@ -1346,10 +1346,9 @@ const ClaudeChat = () => {
                     color: colors.textPrimary
                   }}
                 >
-                  <option value="">Padrão (Claude Code default)</option>
-                  <option value="claude-sonnet-4-6-20250627">Claude Sonnet 4.6</option>
-                  <option value="claude-opus-4-6-20250627">Claude Opus 4.6</option>
-                  <option value="claude-haiku-4-5-20251001">Claude Haiku 4.5</option>
+                  <option value="claude-opus-4-6">Claude Opus 4.6</option>
+                  <option value="claude-sonnet-4-6">Claude Sonnet 4.6</option>
+                  <option value="claude-haiku-4-5">Claude Haiku 4.5</option>
                 </select>
               </div>
               <div>
