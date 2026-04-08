@@ -875,12 +875,7 @@ io.on('connection', (socket) => {
 
       try {
         // Capturar stderr do processo claude para debug
-        queryOptions.stderr = (data) => logger.error('🔴 Claude stderr:', data);
-
-        logger.info('🚀 Query options:', JSON.stringify({
-          prompt: finalPrompt.substring(0, 200),
-          options: { ...queryOptions, abortController: '[AbortController]', stderr: '[fn]' }
-        }));
+        queryOptions.stderr = (data) => logger.debug('🔴 Claude stderr:', data);
 
         for await (const msg of query({ prompt: finalPrompt, options: queryOptions })) {
           messages.push(msg);
@@ -1004,9 +999,6 @@ io.on('connection', (socket) => {
       } catch (error) {
         clearTimeout(timeoutId);
         logger.error('❌ Claude query error:', error.message);
-        logger.error('❌ Error stack:', error.stack);
-        logger.error('❌ Error name:', error.name);
-        logger.error('❌ Full error:', JSON.stringify(error, Object.getOwnPropertyNames(error)));
         socket.emit('typing_end');
 
         // Detectar tipo de erro
